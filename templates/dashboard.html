@@ -1,0 +1,81 @@
+{% extends "layout.html" %}
+{% block body %}
+
+<div class="card balance-card">
+    <h2 class="balance-label">BALANCE</h2>
+    <p class="balance">${{ "%.2f"|format(balance) }}</p>
+</div>
+
+<div class="action-row">
+    <a href="/deposit" class="button gold">Deposit</a>
+    <a href="/expense" class="button purple">Expense</a>
+</div>
+
+<h3 class="section-title">Recent Transactions</h3>
+
+<div class="transaction-list">
+    {% for row in rows %}
+    <div class="transaction-item">
+        <div>
+            <p class="transaction-label">{{ row.label }}</p>
+            <p class="transaction-date">{{ row.date }}</p>
+        </div>
+        <p class="transaction-amount {{ 'positive' if row.type == 'deposit' else 'negative' }}">
+            {{ '+' if row.type == 'deposit' else '-' }}${{ "%.2f"|format(row.amount) }}
+        </p>
+    </div>
+    {% else %}
+    <p class="empty">No transactions yet.</p>
+    {% endfor %}
+</div>
+
+{# ===========================
+   WELCOME POPUP MODAL
+   Shows on first-ever login
+   =========================== #}
+{% if show_popup %}
+<div id="welcomeModal" class="modal" tabindex="-1" role="dialog" style="display:block;">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content" style="text-align:center; padding:2rem;">
+      <h2>Congratulations!</h2>
+      <p>You've received your first $999 deposit!</p>
+      <p><em>"Thanks for aligning with us at MoMa! Brighter days are here!"</em></p>
+      <button id="receiveBtn" style="margin-top:1rem; padding:0.75rem 1.5rem; font-size:1.1rem; cursor:pointer;">
+        Receive with thanks
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Confetti.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const modal = document.getElementById("welcomeModal");
+
+    function launchConfetti() {
+        const duration = 5 * 1000;
+        const animationEnd = Date.now() + duration;
+        const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 999 };
+
+        function frame() {
+            confetti(Object.assign({}, defaults, {
+                particleCount: 5,
+                origin: { x: Math.random(), y: Math.random() - 0.2 }
+            }));
+            if (Date.now() < animationEnd) requestAnimationFrame(frame);
+        }
+        frame();
+    }
+
+    launchConfetti();
+
+    document.getElementById("receiveBtn").addEventListener("click", function() {
+        modal.style.display = "none";
+    });
+});
+</script>
+{% endif %}
+
+{% endblock %}

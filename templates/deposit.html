@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% block body %}
+
+<h2 class="page-title">Add Deposit</h2>
+
+<form action="/deposit" method="post" class="form-card">
+
+    <label>Amount</label>
+    <input type="number" name="amount" step="0.01" required>
+
+    <label>Label</label>
+    <input type="text" name="label" placeholder="e.g. Royalty Payment" required>
+
+    <label>Note (optional)</label>
+    <textarea name="note"></textarea>
+
+    <button type="submit" class="button gold full">Submit Deposit</button>
+</form>
+
+{% endblock %}

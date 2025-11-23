@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title if title else "Manifest Bank" }}</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h1 class="nav-title">Manifest Bank</h1>
+    {% if session.user_id %}
+    <div class="nav-links">
+        <a href="/">Dashboard</a>
+        <a href="/deposit">Deposit</a>
+        <a href="/expense">Expense</a>
+        <a href="/history">History</a>
+        <a href="/logout" class="logout">Logout</a>
+    </div>
+    {% endif %}
+</nav>
+
+<div class="container">
+    {% block body %}{% endblock %}
+</div>
+
+</body>
+</html>

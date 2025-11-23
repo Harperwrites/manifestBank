@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+{% block body %}
+
+<h2 class="page-title">Transaction History</h2>
+
+<div class="transaction-list large">
+    {% for row in rows %}
+    <div class="transaction-item">
+        <div>
+            <p class="transaction-label">{{ row.label }}</p>
+            <p class="transaction-date">{{ row.date }}</p>
+            {% if row.description %}
+            <p class="transaction-note">{{ row.description }}</p>
+            {% endif %}
+        </div>
+
+        <p class="transaction-amount {{ 'positive' if row.type=='deposit' else 'negative' }}">
+            {{ '+' if row.type == 'deposit' else '-' }}${{ "%.2f"|format(row.amount) }}
+        </p>
+    </div>
+    {% else %}
+    <p class="empty">No transactions recorded.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}
